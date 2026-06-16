@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JIB Roadside Assistance | Atlanta 45-Minute Roadside App</title>
+  <meta name="description" content="JIB is Atlanta’s 45-minute on-demand roadside assistance app. Get towing, jump starts, flat tire help, lockout service, and fuel delivery with live tracking and no membership." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root{
+      --green:#00843d;
+      --green-2:#06994c;
+      --green-dark:#006b31;
+      --green-soft:#eaf8df;
+      --red:#df1014;
+      --red-dark:#bd080c;
+      --ink:#091123;
+      --muted:#5c6678;
+      --line:#dfe9df;
+      --white:#fff;
+      --cream:#fbfff7;
+      --shadow:0 20px 55px rgba(10, 47, 26, .15);
+      --shadow-soft:0 12px 30px rgba(7, 50, 28, .09);
+      --radius:26px;
+      --header:84px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:#fff;
+      overflow-x:hidden;
+    }
+    body.no-scroll{overflow:hidden}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea,select{font:inherit}
+    .container{width:min(1160px, calc(100% - 40px)); margin-inline:auto}
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      color:var(--green);
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:.82rem;
+    }
+    .section{padding:88px 0}
+    .section-title{
+      font-family:Montserrat, Inter, sans-serif;
+      font-size:clamp(2rem, 4vw, 3.8rem);
+      line-height:.98;
+      letter-spacing:-.045em;
+      margin:14px 0 18px;
+    }
+    .section-title .outline{
+      color:#fff;
+      -webkit-text-stroke:1.5px var(--green);
+      text-shadow:none;
+    }
+    .section-copy{
+      color:var(--muted);
+      font-size:1.06rem;
+      line-height:1.7;
+      max-width:700px;
+    }
+    .btn{
+      border:0;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      border-radius:999px;
+      padding:15px 22px;
+      font-weight:900;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      font-size:.82rem;
+      transition:transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease;
+      min-height:52px;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--red); color:#fff; box-shadow:0 14px 30px rgba(223,16,20,.24)}
+    .btn-primary:hover{background:var(--red-dark)}
+    .btn-secondary{background:var(--green); color:#fff; box-shadow:0 14px 30px rgba(0,132,61,.2)}
+    .btn-secondary:hover{background:var(--green-dark)}
+    .btn-white{background:#fff;color:var(--green); box-shadow:var(--shadow-soft)}
+    .btn-outline{background:#fff;border:1.5px solid rgba(0,132,61,.25);color:var(--green)}
+    .store-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      background:#101828;
+      color:#fff;
+      border-radius:16px;
+      padding:10px 16px;
+      min-height:58px;
+      box-shadow:0 12px 24px rgba(0,0,0,.16);
+      transition:transform .22s ease, background .22s ease;
+      border:0;
+      cursor:pointer;
+      text-align:left;
+    }
+    .store-btn:hover{transform:translateY(-2px); background:#050915}
+    .store-btn i{font-size:1.85rem}
+    .store-btn small{display:block;font-size:.68rem;opacity:.8;line-height:1}
+    .store-btn strong{display:block;font-size:1.02rem;line-height:1.1;white-space:nowrap}
+
+    .top-strip{
+      background:var(--green-dark);
+      color:#e9fff1;
+      font-size:.86rem;
+      padding:8px 0;
+    }
+    .top-strip .container{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:18px;
+    }
+    .top-strip span{display:flex;align-items:center;gap:8px}
+    .top-strip a{font-weight:800}
+
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(0,132,61,.96);
+      backdrop-filter:blur(16px);
+      box-shadow:0 10px 30px rgba(0,0,0,.08);
+    }
+    .nav-wrap{
+      min-height:var(--header);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:22px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:900;
+      color:#fff;
+      letter-spacing:-.02em;
+    }
+    .brand img{width:88px;height:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.18))}
+    .brand-text{line-height:1.05}
+    .brand-text small{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#dcffe8}
+    .desktop-nav{display:flex;align-items:center;gap:6px}
+    .nav-item{position:relative}
+    .nav-link{
+      color:#fff;
+      font-weight:850;
+      padding:16px 12px;
+      border-radius:14px;
+      display:flex;
+      align-items:center;
+      gap:7px;
+      transition:background .2s ease;
+      white-space:nowrap;
+      font-size:.96rem;
+    }
+    .nav-link:hover,.nav-link.active{background:rgba(255,255,255,.12)}
+    .dropdown{
+      position:absolute;
+      top:calc(100% + 10px);
+      left:0;
+      min-width:270px;
+      background:#fff;
+      border-radius:20px;
+      padding:10px;
+      box-shadow:var(--shadow);
+      opacity:0;
+      visibility:hidden;
+      transform:translateY(8px);
+      transition:.2s ease;
+      border:1px solid rgba(0,132,61,.12);
+    }
+    .nav-item:hover .dropdown,.nav-item.open .dropdown{
+      opacity:1;visibility:visible;transform:translateY(0);
+    }
+    .dropdown a{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:13px 14px;
+      border-radius:14px;
+      color:var(--ink);
+      font-weight:750;
+      transition:.18s ease;
+    }
+    .dropdown a i{color:var(--green)}
+    .dropdown a:hover{background:var(--green-soft);color:var(--green-dark)}
+    .header-actions{display:flex;align-items:center;gap:10px}
+    .hamburger{
+      display:none;
+      width:48px;height:48px;border:0;border-radius:14px;background:rgba(255,255,255,.13);color:#fff;font-size:1.6rem;cursor:pointer;
+    }
+
+    .mobile-panel{
+      position:fixed;
+      inset:0 0 0 auto;
+      width:min(390px, 92vw);
+      background:#fff;
+      z-index:1300;
+      transform:translateX(105%);
+      transition:transform .28s ease;
+      box-shadow:-24px 0 50px rgba(0,0,0,.18);
+      display:flex;
+      flex-direction:column;
+    }
+    .mobile-panel.open{transform:translateX(0)}
+    .mobile-head{
+      display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);
+    }
+    .mobile-head img{width:76px}
+    .mobile-close{border:0;background:var(--green-soft);color:var(--green);width:44px;height:44px;border-radius:14px;font-size:1.4rem;cursor:pointer}
+    .mobile-nav{padding:14px;overflow:auto}
+    .mobile-nav a,.mobile-nav button{
+      display:flex;align-items:center;justify-content:space-between;width:100%;padding:15px;border:0;background:#fff;border-radius:16px;color:var(--ink);font-weight:850;cursor:pointer;text-align:left;
+    }
+    .mobile-nav a:hover,.mobile-nav button:hover{background:var(--green-soft)}
+    .mobile-sub{display:none;padding-left:10px}
+    .mobile-sub.open{display:block}
+    .mobile-sub a{font-weight:700;color:var(--muted);padding:12px 15px}
+    .mobile-cta{padding:18px 20px;margin-top:auto;border-top:1px solid var(--line)}
+    .scrim{
+      position:fixed;inset:0;background:rgba(5,14,20,.44);z-index:1200;opacity:0;visibility:hidden;transition:.22s ease;
+    }
+    .scrim.show{opacity:1;visibility:visible}
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(100deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.94) 43%, rgba(255,255,255,.15) 74%),
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=82") center right/cover no-repeat;
+      min-height:760px;
+      display:flex;
+      align-items:center;
+      padding:80px 0 110px;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      left:-3%;
+      right:-3%;
+      bottom:-68px;
+      height:150px;
+      background:#fff;
+      transform:rotate(-2.2deg);
+      transform-origin:left top;
+    }
+    .hero-grid{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:minmax(0, 1fr) 440px;
+      gap:48px;
+      align-items:center;
+    }
+    .hero h1{
+      font-family:Montserrat, Inter, sans-serif;
+      font-size:clamp(3rem, 7.2vw, 6.6rem);
+      line-height:.9;
+      letter-spacing:-.075em;
+      margin:16px 0 22px;
+      max-width:780px;
+    }
+    .hero h1 .green{color:var(--green);display:block}
+    .hero p{
+      color:#283246;
+      font-size:clamp(1.08rem, 2vw, 1.35rem);
+      line-height:1.55;
+      max-width:650px;
+      margin:0 0 28px;
+      font-weight:600;
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:28px 0}
+    .hero-proof{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:28px;
+    }
+    .proof-pill{
+      background:rgba(255,255,255,.86);
+      border:1px solid rgba(0,132,61,.14);
+      border-radius:999px;
+      padding:10px 14px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-weight:800;
+      box-shadow:0 10px 22px rgba(0,0,0,.06);
+    }
+    .proof-pill i{color:var(--green)}
+
+    .hero-visual{
+      display:grid;
+      gap:18px;
+      justify-items:center;
+    }
+    .eta-card{
+      width:100%;
+      max-width:410px;
+      background:#fff;
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      padding:18px;
+      border:1px solid rgba(0,132,61,.12);
+    }
+    .eta-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    .driver{display:flex;align-items:center;gap:10px}
+    .avatar{
+      width:46px;height:46px;border-radius:50%;
+      background:linear-gradient(135deg, var(--green), #20b562);
+      display:grid;place-items:center;color:#fff;font-weight:900;
+    }
+    .eta-badge{
+      background:var(--green-soft);
+      color:var(--green-dark);
+      border-radius:999px;
+      padding:8px 10px;
+      font-weight:900;
+      font-size:.8rem;
+    }
+    .map-card{
+      position:relative;
+      height:188px;
+      border-radius:22px;
+      overflow:hidden;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.8), rgba(255,255,255,.55)),
+        url("https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=900&q=75") center/cover;
+      border:1px solid #e5efe4;
+    }
+    .route-line{
+      position:absolute;
+      left:55px;right:70px;top:90px;
+      height:4px;
+      background:var(--green);
+      border-radius:999px;
+      transform:rotate(-11deg);
+      box-shadow:0 0 0 5px rgba(0,132,61,.12);
+    }
+    .route-line:before,.route-line:after{
+      content:"";
+      position:absolute;
+      width:20px;height:20px;border-radius:50%;
+      top:50%;transform:translateY(-50%);
+      background:#fff;border:6px solid var(--green);
+    }
+    .route-line:before{left:-8px}
+    .route-line:after{right:-8px;border-color:var(--red)}
+    .car-pin{
+      position:absolute;
+      left:48%;
+      top:61px;
+      width:46px;height:46px;border-radius:16px;
+      display:grid;place-items:center;
+      background:var(--red);
+      color:#fff;
+      box-shadow:0 12px 18px rgba(223,16,20,.22);
+      animation:drive 3s ease-in-out infinite;
+    }
+    @keyframes drive{0%,100%{transform:translateX(-12px)}50%{transform:translateX(14px)}}
+    .eta-bottom{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin-top:14px;
+    }
+    .eta-stat{
+      background:#f7fbf5;
+      border-radius:16px;
+      padding:12px;
+      text-align:center;
+      border:1px solid #e8f0e3;
+    }
+    .eta-stat b{display:block;font-size:1.2rem;color:var(--green-dark)}
+    .eta-stat span{font-size:.75rem;color:var(--muted);font-weight:700}
+
+    .phone{
+      width:250px;
+      border:10px solid #111827;
+      border-radius:42px;
+      background:#111827;
+      box-shadow:0 24px 45px rgba(0,0,0,.28);
+      overflow:hidden;
+      position:relative;
+    }
+    .phone:before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:50%;
+      transform:translateX(-50%);
+      width:100px;height:24px;
+      background:#111827;
+      border-radius:0 0 18px 18px;
+      z-index:2;
+    }
+    .phone-screen{
+      background:#f7faf7;
+      min-height:492px;
+      border-radius:30px;
+      overflow:hidden;
+    }
+    .app-top{
+      background:var(--green);
+      color:#fff;
+      padding:38px 18px 56px;
+      position:relative;
+      text-align:center;
+    }
+    .app-top:after{
+      content:"";
+      position:absolute;
+      left:-10%;right:-10%;bottom:-20px;height:48px;
+      background:#f7faf7;
+      border-radius:50% 50% 0 0;
+    }
+    .app-logo{width:72px;margin:0 auto 8px}
+    .app-top h3{margin:0;font-family:Montserrat;font-size:1.06rem}
+    .service-sheet{
+      background:#fff;
+      width:86%;
+      margin:-28px auto 14px;
+      position:relative;
+      z-index:1;
+      border-radius:20px;
+      padding:16px;
+      box-shadow:0 10px 24px rgba(0,0,0,.12);
+    }
+    .sheet-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #edf1ee;padding:8px 0;font-size:.78rem}
+    .sheet-row:last-child{border:0}
+    .tracking-bar{
+      margin:12px auto;
+      width:86%;
+      background:#e9f5ea;
+      border-radius:999px;
+      height:10px;
+      overflow:hidden;
+    }
+    .tracking-bar span{display:block;width:68%;height:100%;background:var(--green);border-radius:999px}
+    .app-list{width:86%;margin:18px auto;display:grid;gap:10px}
+    .app-item{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px;box-shadow:0 6px 14px rgba(0,0,0,.05);font-size:.8rem;font-weight:800}
+    .app-item i{color:var(--green);font-size:1.1rem}
+    .app-nav{display:grid;grid-template-columns:repeat(4,1fr);padding:12px;background:#fff;border-top:1px solid #edf1ee;margin-top:22px}
+    .app-nav i{text-align:center;color:#99a1aa}
+    .app-nav i.active{color:var(--green)}
+
+    .trust-strip{
+      margin-top:-42px;
+      position:relative;
+      z-index:5;
+    }
+    .trust-grid{
+      background:#fff;
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      padding:16px;
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:10px;
+      border:1px solid rgba(0,132,61,.13);
+    }
+    .trust-item{
+      display:flex;align-items:center;gap:12px;
+      padding:18px 16px;
+      border-radius:20px;
+      background:#fbfef9;
+    }
+    .trust-item i{
+      width:42px;height:42px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:1.2rem;flex:0 0 auto;
+    }
+    .trust-item b{display:block;font-size:.94rem}
+    .trust-item span{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+
+    .split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:54px;
+      align-items:center;
+    }
+    .service-panel{
+      background:linear-gradient(180deg,#fff 0%, var(--green-soft) 100%);
+      padding:80px 0 92px;
+      position:relative;
+      overflow:hidden;
+    }
+    .service-panel:before{
+      content:"";
+      position:absolute;left:-4%;right:-4%;top:-70px;height:150px;background:#fff;transform:rotate(-3deg);
+    }
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:32px;
+    }
+    .service-card{
+      border:1px solid rgba(0,132,61,.13);
+      background:#fff;
+      border-radius:24px;
+      padding:24px;
+      min-height:210px;
+      box-shadow:var(--shadow-soft);
+      transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+      cursor:pointer;
+      text-align:left;
+      width:100%;
+    }
+    .service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(0,132,61,.32)}
+    .service-icon{
+      width:58px;height:58px;border-radius:18px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:1.55rem;margin-bottom:18px;
+    }
+    .service-card h3{font-size:1.2rem;margin:0 0 8px}
+    .service-card p{margin:0 0 18px;color:var(--muted);line-height:1.55;font-size:.95rem}
+    .learn-link{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:900}
+    .app-feature-card{
+      background:var(--green);
+      border-radius:32px;
+      padding:28px;
+      color:#fff;
+      box-shadow:var(--shadow);
+      display:grid;
+      place-items:center;
+      min-height:550px;
+      position:relative;
+      overflow:hidden;
+    }
+    .app-feature-card:after{
+      content:"";
+      position:absolute;
+      bottom:-65px;left:-12%;right:-12%;height:190px;background:rgba(255,255,255,.13);border-radius:50% 50% 0 0;
+    }
+    .app-feature-card .phone{z-index:1}
+    .app-feature-card h3{
+      margin:0 0 18px;
+      text-align:center;
+      font-family:Montserrat;
+      font-size:1.65rem;
+      text-shadow:0 3px 0 rgba(0,0,0,.2);
+      z-index:1;
+    }
+
+    .steps-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+      margin-top:34px;
+    }
+    .step-card{
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:24px;
+      background:#fff;
+      box-shadow:var(--shadow-soft);
+      position:relative;
+    }
+    .step-num{
+      width:42px;height:42px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:18px;
+    }
+    .step-card h3{font-size:1.15rem;margin:0 0 10px;letter-spacing:.02em}
+    .step-card p{color:var(--muted);line-height:1.65;margin:0;font-size:.95rem}
+    .how-image{
+      margin-top:44px;
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(0,132,61,.1);
+      background:#fff;
+    }
+
+    .tech-section{background:#fff}
+    .feature-list{display:grid;gap:14px;margin-top:24px}
+    .feature-row{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      padding:16px;
+      border-radius:20px;
+      background:#f8fcf6;
+      border:1px solid #e8f1e4;
+    }
+    .feature-row i{color:#fff;background:var(--green);width:38px;height:38px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto}
+    .feature-row b{display:block;margin-bottom:3px}
+    .feature-row span{color:var(--muted);line-height:1.5;font-size:.95rem}
+    .visual-card{
+      border-radius:32px;
+      padding:26px;
+      background:linear-gradient(180deg,#f8fff5,#fff);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-soft);
+      display:flex;
+      justify-content:center;
+      gap:26px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .provider-section{
+      background:
+        linear-gradient(90deg, rgba(0,132,61,.94), rgba(0,132,61,.84)),
+        url("https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=1600&q=80") center/cover;
+      color:#fff;
+      padding:88px 0;
+    }
+    .provider-box{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:32px;
+      align-items:center;
+    }
+    .provider-section .section-copy{color:#ebfff2}
+    .provider-points{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+    .provider-point{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:15px;font-weight:800;display:flex;gap:10px;align-items:center}
+    .provider-point i{color:#fff}
+    .provider-card{
+      background:#fff;
+      color:var(--ink);
+      border-radius:28px;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+    .provider-card h3{font-size:1.45rem;margin:0 0 12px}
+    .provider-card ul{padding:0;margin:18px 0;list-style:none;display:grid;gap:12px}
+    .provider-card li{display:flex;gap:10px;align-items:center;color:var(--muted);font-weight:700}
+    .provider-card li i{color:var(--green)}
+
+    .testimonials{
+      background:#fbfff7;
+    }
+    .testimonial-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:32px;
+    }
+    .quote-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:24px;
+      box-shadow:var(--shadow-soft);
+    }
+    .stars{color:#ffc107;letter-spacing:2px;margin-bottom:12px}
+    .quote-card p{color:#3a4252;line-height:1.65;margin:0 0 18px}
+    .quote-person{display:flex;align-items:center;gap:12px}
+    .quote-person .avatar{width:42px;height:42px}
+    .quote-person b{display:block}
+    .quote-person span{color:var(--muted);font-size:.88rem}
+
+    .faq-section{
+      background:var(--green-dark);
+      color:#fff;
+      position:relative;
+      overflow:hidden;
+    }
+    .faq-section:before{
+      content:"";
+      position:absolute;left:-5%;right:-5%;top:-60px;height:120px;background:#fff;transform:rotate(1.3deg);
+    }
+    .faq-grid{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:1fr .82fr;
+      gap:32px;
+      align-items:center;
+    }
+    .faq-list{display:grid;gap:10px;margin-top:26px}
+    .faq-item{
+      background:#fff;
+      color:var(--ink);
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.22);
+    }
+    .faq-question{
+      width:100%;
+      border:0;
+      background:#fff;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:18px;
+      padding:20px 22px;
+      cursor:pointer;
+      text-align:left;
+      font-weight:800;
+    }
+    .faq-question i{color:var(--green);transition:.2s ease}
+    .faq-answer{
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .24s ease;
+      color:var(--muted);
+      line-height:1.65;
+      padding:0 22px;
+    }
+    .faq-item.active .faq-answer{max-height:170px;padding-bottom:20px}
+    .faq-item.active .faq-question i{transform:rotate(90deg)}
+    .faq-image{
+      border-radius:28px;
+      overflow:hidden;
+      box-shadow:0 24px 45px rgba(0,0,0,.22);
+      min-height:420px;
+    }
+    .faq-image img{width:100%;height:100%;object-fit:cover}
+
+    .contact-section{background:#fff}
+    .contact-card{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:30px;
+      background:#fff;
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-soft);
+      border-radius:32px;
+      padding:28px;
+    }
+    .contact-info{
+      background:var(--green);
+      color:#fff;
+      border-radius:26px;
+      padding:30px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      min-height:470px;
+    }
+    .contact-info h2{font-family:Montserrat;margin:0 0 16px;font-size:2.2rem;letter-spacing:-.04em}
+    .contact-info p{color:#e7fff0;line-height:1.65}
+    .contact-methods{display:grid;gap:14px;margin-top:26px}
+    .contact-method{display:flex;gap:12px;align-items:center;font-weight:800}
+    .contact-method i{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center}
+    .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field{display:grid;gap:7px}
+    .field.full{grid-column:1/-1}
+    label{font-weight:800;font-size:.9rem}
+    input,textarea,select{
+      width:100%;
+      border:1.5px solid #dce7dc;
+      border-radius:16px;
+      padding:14px 15px;
+      background:#fff;
+      outline:none;
+      transition:border-color .18s ease, box-shadow .18s ease;
+    }
+    textarea{min-height:140px;resize:vertical}
+    input:focus,textarea:focus,select:focus{
+      border-color:var(--green);
+      box-shadow:0 0 0 4px rgba(0,132,61,.1);
+    }
+    .error-msg{display:none;color:var(--red);font-size:.78rem;font-weight:700}
+    .field.error input,.field.error textarea,.field.error select{border-color:var(--red)}
+    .field.error .error-msg{display:block}
+    .form-status{grid-column:1/-1;display:none;padding:14px;border-radius:16px;font-weight:800}
+    .form-status.success{display:block;background:var(--green-soft);color:var(--green-dark)}
+    .form-status.error{display:block;background:#fff1f1;color:var(--red-dark)}
+
+    .landing-view{display:none}
+    .landing-view.active{display:block}
+    .landing-hero{
+      padding:78px 0 66px;
+      background:linear-gradient(180deg,#f8fff4,#fff);
+      overflow:hidden;
+    }
+    .landing-hero-grid{
+      display:grid;
+      grid-template-columns:1.02fr .98fr;
+      gap:36px;
+      align-items:center;
+    }
+    .landing-hero h1{
+      font-family:Montserrat;
+      font-size:clamp(2.55rem,5vw,5rem);
+      line-height:.94;
+      letter-spacing:-.06em;
+      margin:14px 0 18px;
+    }
+    .landing-hero p{font-size:1.14rem;color:var(--muted);line-height:1.65;margin:0 0 24px;max-width:650px}
+    .landing-image{
+      border-radius:34px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      position:relative;
+      min-height:430px;
+    }
+    .landing-image img{height:100%;width:100%;object-fit:cover}
+    .floating-eta{
+      position:absolute;
+      left:20px;bottom:20px;right:20px;
+      background:rgba(255,255,255,.93);
+      border-radius:22px;
+      padding:16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      box-shadow:0 16px 30px rgba(0,0,0,.14);
+    }
+    .floating-eta strong{display:block;color:var(--green-dark)}
+    .landing-benefits{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+      margin-top:26px;
+    }
+    .mini-benefit{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:20px;
+      box-shadow:var(--shadow-soft);
+    }
+    .mini-benefit i{color:var(--green);font-size:1.5rem}
+    .mini-benefit b{display:block;margin:12px 0 6px}
+    .mini-benefit span{color:var(--muted);font-size:.92rem;line-height:1.5}
+    .coverage-box{
+      background:var(--green-soft);
+      border-radius:30px;
+      padding:28px;
+      border:1px solid #d9efd0;
+    }
+    .coverage-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .chip{background:#fff;border:1px solid rgba(0,132,61,.18);border-radius:999px;padding:10px 13px;font-weight:800;color:var(--green-dark)}
+    .landing-cta{
+      background:var(--green);
+      color:#fff;
+      border-radius:32px;
+      padding:36px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+      box-shadow:var(--shadow);
+    }
+    .landing-cta h2{font-family:Montserrat;font-size:clamp(1.8rem,3vw,3rem);line-height:1;margin:0 0 10px;letter-spacing:-.04em}
+    .landing-cta p{margin:0;color:#e8fff0;line-height:1.55}
+
+    .site-footer{background:#fff;padding:34px 0 24px}
+    .follow{text-align:center;margin-bottom:26px}
+    .follow p{font-size:1.35rem;margin:0 0 12px}
+    .socials{display:flex;justify-content:center;gap:10px}
+    .socials a{
+      width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:1.25rem;transition:transform .2s ease;
+    }
+    .socials a:hover{transform:translateY(-3px)}
+    .fb{background:#3267b2}.ig{background:#161616}.yt{background:#d71920}
+    .footer-main{
+      border-top:1px solid rgba(0,132,61,.28);
+      padding-top:28px;
+      display:grid;
+      grid-template-columns:1.3fr repeat(3,1fr) 1.35fr;
+      gap:28px;
+      align-items:start;
+    }
+    .footer-logo img{width:180px}
+    .footer-col h3{margin:0 0 14px;font-size:1rem}
+    .footer-col a{display:block;color:var(--green-dark);margin:10px 0;font-size:.94rem}
+    .footer-col a:hover{text-decoration:underline}
+    .footer-app{text-align:left}
+    .footer-bottom{text-align:center;color:var(--green-dark);font-size:.88rem;margin-top:24px}
+
+    .sticky-mobile-cta{
+      position:fixed;
+      left:12px;right:12px;bottom:12px;
+      z-index:999;
+      background:var(--red);
+      color:#fff;
+      border:0;
+      border-radius:18px;
+      padding:15px 18px;
+      box-shadow:0 18px 30px rgba(223,16,20,.28);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      font-weight:950;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      cursor:pointer;
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      z-index:1500;
+      display:none;
+      place-items:center;
+      padding:20px;
+    }
+    .modal.open{display:grid}
+    .modal-card{
+      width:min(560px,100%);
+      background:#fff;
+      border-radius:30px;
+      box-shadow:0 30px 80px rgba(0,0,0,.28);
+      overflow:hidden;
+      position:relative;
+      animation:pop .2s ease;
+    }
+    @keyframes pop{from{transform:translateY(12px);opacity:.6}to{transform:none;opacity:1}}
+    .modal-head{
+      background:var(--green);
+      color:#fff;
+      padding:24px;
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      align-items:flex-start;
+    }
+    .modal-head h2{font-family:Montserrat;margin:0 0 6px;font-size:1.8rem;letter-spacing:-.04em}
+    .modal-head p{margin:0;color:#e6ffed}
+    .modal-close{border:0;background:rgba(255,255,255,.16);color:#fff;width:42px;height:42px;border-radius:14px;font-size:1.3rem;cursor:pointer;flex:0 0 auto}
+    .modal-body{padding:24px}
+    .platforms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+    .platform{
+      border:1.5px solid var(--line);
+      background:#fff;
+      border-radius:18px;
+      padding:14px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      cursor:pointer;
+      font-weight:900;
+    }
+    .platform.active{border-color:var(--green);background:var(--green-soft);color:var(--green-dark)}
+    .modal-form{display:grid;gap:14px}
+    .success-screen{display:none;text-align:center;padding:22px}
+    .success-screen i{font-size:3.5rem;color:var(--green)}
+    .success-screen h3{font-size:1.6rem;margin:12px 0 6px}
+
+    @media (max-width: 1060px){
+      .desktop-nav,.header-actions .btn{display:none}
+      .hamburger{display:grid;place-items:center}
+      .hero-grid,.split,.provider-box,.faq-grid,.contact-card,.landing-hero-grid{grid-template-columns:1fr}
+      .hero{background:linear-gradient(180deg, rgba(255,255,255,.97), rgba(255,255,255,.86)), url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1500&q=80") center/cover; padding-top:54px}
+      .hero-visual{grid-template-columns:1fr; justify-items:start}
+      .trust-grid{grid-template-columns:repeat(2,1fr)}
+      .services-grid,.testimonial-grid{grid-template-columns:repeat(2,1fr)}
+      .steps-grid,.landing-benefits{grid-template-columns:repeat(2,1fr)}
+      .footer-main{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 700px){
+      :root{--header:72px}
+      .top-strip{display:none}
+      .container{width:min(100% - 28px, 1160px)}
+      .section{padding:64px 0}
+      .brand img{width:68px}
+      .brand-text{display:none}
+      .hero{min-height:auto;padding:42px 0 92px}
+      .hero h1{font-size:clamp(2.8rem, 14vw, 4.25rem)}
+      .hero-actions{align-items:stretch}
+      .store-btn,.hero-actions .btn{width:100%;justify-content:center}
+      .eta-card{max-width:100%}
+      .phone{width:224px}
+      .trust-strip{margin-top:-28px}
+      .trust-grid,.services-grid,.steps-grid,.testimonial-grid,.provider-points,.landing-benefits,.footer-main,.contact-form,.eta-bottom{grid-template-columns:1fr}
+      .trust-item{padding:15px}
+      .app-feature-card{min-height:auto;padding:22px}
+      .faq-image{min-height:260px}
+      .contact-info{min-height:auto}
+      .landing-image{min-height:320px}
+      .landing-cta{display:block}
+      .landing-cta .btn{width:100%;margin-top:18px}
+      .platforms{grid-template-columns:1fr}
+      .sticky-mobile-cta{display:flex}
+      body{padding-bottom:76px}
+      .footer-logo img{width:150px}
+      .footer-main{gap:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container">
+      <span><i class="bi bi-geo-alt-fill"></i> Atlanta’s local on-demand roadside assistance app</span>
+      <span><i class="bi bi-clock-fill"></i> 45-minute service promise • <a href="#contact">Get help</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="JIB Roadside Assistance home">
+        <img src="https://i.postimg.cc/CxyJ1JVk/JIB-LOGO-removebg-preview.png" alt="JIB Roadside Assistance logo">
+        <span class="brand-text">JIB Roadside<small>Assistance App</small></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#home">Home</a>
+        <div class="nav-item">
+          <button class="nav-link" type="button" aria-haspopup="true" style="
+    background-color: rgb(255 255 255 / 12%);">Services <i class="bi bi-chevron-down"></i></button>
+          <div class="dropdown">
+            <a href="#service-roadside"><i class="bi bi-life-preserver"></i> Roadside Assistance Atlanta</a>
+            <a href="#service-tow"><i class="bi bi-truck"></i> Tow Truck Atlanta</a>
+            <a href="#service-jumpstart"><i class="bi bi-battery-charging"></i> Jump Start Atlanta</a>
+            <a href="#service-tire"><i class="bi bi-record-circle"></i> Flat Tire Assistance Atlanta</a>
+            <a href="#service-lockout"><i class="bi bi-unlock"></i> Lockout Service Atlanta</a>
+            <a href="#service-fuel"><i class="bi bi-fuel-pump"></i> Fuel Delivery Atlanta</a>
+          </div>
+        </div>
+        <a class="nav-link" href="#how-it-works">How It Works</a>
+        <div class="nav-item">
+          <button class="nav-link" type="button" aria-haspopup="true" style="
+    background-color: rgb(255 255 255 / 12%);">Providers <i class="bi bi-chevron-down"></i></button>
+          <div class="dropdown">
+            <a href="#provider-become"><i class="bi bi-person-plus"></i> Become a Provider</a>
+            <a href="#provider-benefits"><i class="bi bi-cash-coin"></i> Provider Benefits</a>
+            <a href="#provider-how"><i class="bi bi-list-check"></i> How It Works</a>
+            <a href="#provider-requirements"><i class="bi bi-shield-check"></i> Requirements</a>
+          </div>
+        </div>
+        <a class="nav-link" href="#contact">Contact Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-white download-trigger" type="button">Get the App</button>
+        <button class="hamburger" id="openMobile" aria-label="Open menu"><i class="bi bi-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="mobile-panel" id="mobilePanel" aria-label="Mobile menu">
+    <div class="mobile-head">
+      <img src="https://i.postimg.cc/CxyJ1JVk/JIB-LOGO-removebg-preview.png" alt="JIB logo">
+      <button class="mobile-close" id="closeMobile" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <nav class="mobile-nav">
+      <a href="#home">Home <i class="bi bi-house"></i></a>
+      <button class="mobile-toggle" type="button">Services <i class="bi bi-chevron-down"></i></button>
+      <div class="mobile-sub">
+        <a href="#service-roadside">Roadside Assistance Atlanta</a>
+        <a href="#service-tow">Tow Truck Atlanta</a>
+        <a href="#service-jumpstart">Jump Start Atlanta</a>
+        <a href="#service-tire">Flat Tire Assistance Atlanta</a>
+        <a href="#service-lockout">Lockout Service Atlanta</a>
+        <a href="#service-fuel">Fuel Delivery Atlanta</a>
+      </div>
+      <a href="#how-it-works">How It Works <i class="bi bi-phone"></i></a>
+      <button class="mobile-toggle" type="button">Providers <i class="bi bi-chevron-down"></i></button>
+      <div class="mobile-sub">
+        <a href="#provider-become">Become a Provider</a>
+        <a href="#provider-benefits">Provider Benefits</a>
+        <a href="#provider-how">Provider How It Works</a>
+        <a href="#provider-requirements">Provider Requirements</a>
+      </div>
+      <a href="#contact">Contact Us <i class="bi bi-envelope"></i></a>
+    </nav>
+    <div class="mobile-cta">
+      <button class="btn btn-primary download-trigger" type="button" style="width:100%">Download JIB App</button>
+    </div>
+  </aside>
+
+  <main>
+    <div id="homeView">
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow"><i class="bi bi-lightning-charge-fill"></i> Fast • Safe • Transparent • Local</span>
+            <h1>Atlanta Roadside Help <span class="green">in 45 Minutes.</span></h1>
+            <p>No membership. No guessing. Request towing, jump starts, tire help, lockout service, and fuel delivery from verified local providers with live tracking.</p>
+            <div class="hero-actions">
+              <button class="store-btn download-trigger" type="button" data-platform="ios" aria-label="Download on the App Store">
+                <i class="bi bi-apple"></i><span><small>Download on the</small><strong>App Store</strong></span>
+              </button>
+              <button class="store-btn download-trigger" type="button" data-platform="android" aria-label="Get it on Google Play">
+                <i class="bi bi-google-play"></i><span><small>Get it on</small><strong>Google Play</strong></span>
+              </button>
+              <a href="#services" class="btn btn-secondary">View Services</a>
+            </div>
+            <div class="hero-proof">
+              <span class="proof-pill"><i class="bi bi-check-circle-fill"></i> Pay after service</span>
+              <span class="proof-pill"><i class="bi bi-broadcast-pin"></i> Live provider tracking</span>
+              <span class="proof-pill"><i class="bi bi-shield-fill-check"></i> Verified local network</span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="JIB app live tracking preview">
+            <div class="eta-card">
+              <div class="eta-top">
+                <div class="driver">
+                  <div class="avatar">J</div>
+                  <div><b>Provider matched</b><br><span style="color:var(--muted);font-size:.86rem">Mechanic Advisor en route</span></div>
+                </div>
+                <span class="eta-badge">ETA 12 min</span>
+              </div>
+              <div class="map-card">
+                <div class="route-line"></div>
+                <div class="car-pin"><i class="bi bi-car-front-fill"></i></div>
+              </div>
+              <div class="eta-bottom">
+                <div class="eta-stat"><b>4.9</b><span>Provider rating</span></div>
+                <div class="eta-stat"><b>$</b><span>Clear price</span></div>
+                <div class="eta-stat"><b>ATL</b><span>Local coverage</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Trust indicators">
+        <div class="container">
+          <div class="trust-grid">
+            <div class="trust-item"><i class="bi bi-patch-check-fill"></i><div><b>Verified Providers</b><span>Local Atlanta network</span></div></div>
+            <div class="trust-item"><i class="bi bi-person-x-fill"></i><div><b>No Membership</b><span>Use only when needed</span></div></div>
+            <div class="trust-item"><i class="bi bi-geo-alt-fill"></i><div><b>Real-Time Tracking</b><span>See help arrive</span></div></div>
+            <div class="trust-item"><i class="bi bi-receipt-cutoff"></i><div><b>Transparent Pricing</b><span>Pay when complete</span></div></div>
+            <div class="trust-item"><i class="bi bi-shield-lock-fill"></i><div><b>Safety Focused</b><span>Driver-first experience</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section service-panel" id="services">
+        <div class="container split" style="position:relative;z-index:1">
+          <div>
+            <span class="eyebrow">Roadside Services</span>
+            <h2 class="section-title">Help for the most common <span class="outline">road emergencies.</span></h2>
+            <p class="section-copy">One mobile-first template supports every customer landing page while keeping the path simple: download the app, request service, track your provider.</p>
+            <div class="services-grid" id="serviceCards"></div>
+          </div>
+          <div class="app-feature-card">
+            <h3>Track help live in the JIB app</h3>
+            <div class="phone" aria-hidden="true">
+              <div class="phone-screen">
+                <div class="app-top">
+                  <img class="app-logo" src="https://i.postimg.cc/CxyJ1JVk/JIB-LOGO-removebg-preview.png" alt="">
+                  <h3>JIB Roadside Assistance</h3>
+                </div>
+                <div class="service-sheet">
+                  <div class="sheet-row"><span>Service</span><b>Towing</b></div>
+                  <div class="sheet-row"><span>Provider</span><b>Matched</b></div>
+                  <div class="sheet-row"><span>ETA</span><b>12 min</b></div>
+                </div>
+                <div class="tracking-bar"><span></span></div>
+                <div class="app-list">
+                  <div class="app-item"><i class="bi bi-geo-alt-fill"></i> Live GPS tracking active</div>
+                  <div class="app-item"><i class="bi bi-chat-dots-fill"></i> Message your provider</div>
+                  <div class="app-item"><i class="bi bi-credit-card-fill"></i> Pay when service is complete</div>
+                </div>
+                <div class="app-nav"><i class="bi bi-search"></i><i class="bi bi-truck active"></i><i class="bi bi-person-badge"></i><i class="bi bi-person-fill"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <span class="eyebrow">How It Works</span>
+          <h2 class="section-title">Request, match, track, and <span class="outline">get moving.</span></h2>
+          <div class="steps-grid">
+            <div class="step-card"><div class="step-num">1</div><h3>Request Service</h3><p>Choose the roadside help you need and share your vehicle location.</p></div>
+            <div class="step-card"><div class="step-num">2</div><h3>Get Matched</h3><p>JIB connects you with a verified local provider near you.</p></div>
+            <div class="step-card"><div class="step-num">3</div><h3>Track Provider</h3><p>View ETA, provider details, and service progress in real time.</p></div>
+            <div class="step-card"><div class="step-num">4</div><h3>Back on the Road</h3><p>Pay only when service is complete, then rate your experience.</p></div>
+          </div>
+          <div class="how-image">
+            <img src="https://i.postimg.cc/HsmgFq6h/How-It-Works.png" alt="JIB Roadside Assistance app how it works screens">
+          </div>
+          <div style="text-align:center;margin-top:42px">
+            <button class="btn btn-primary download-trigger" type="button">Get Roadside Assistance Now <i class="bi bi-car-front-fill"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section tech-section">
+        <div class="container split">
+          <div class="visual-card">
+            <div class="phone" aria-hidden="true">
+              <div class="phone-screen">
+                <div class="app-top">
+                  <img class="app-logo" src="https://i.postimg.cc/CxyJ1JVk/JIB-LOGO-removebg-preview.png" alt="">
+                  <h3>Dashboard</h3>
+                </div>
+                <div class="service-sheet">
+                  <div style="text-align:center;margin-bottom:8px"><i class="bi bi-person-circle" style="font-size:3rem;color:#cbd5cf"></i></div>
+                  <div class="sheet-row"><span>Name</span><b>Customer</b></div>
+                  <div class="sheet-row"><span>Status</span><b style="color:var(--green)">Active</b></div>
+                </div>
+                <div class="app-list">
+                  <div class="app-item"><i class="bi bi-grid-fill"></i> Dashboard Profile</div>
+                  <div class="app-item"><i class="bi bi-truck"></i> Request towing services</div>
+                  <div class="app-item"><i class="bi bi-star-fill"></i> Rate your service</div>
+                </div>
+                <div class="app-nav"><i class="bi bi-search"></i><i class="bi bi-truck active"></i><i class="bi bi-cone-striped"></i><i class="bi bi-person-fill"></i></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="eyebrow">Technology-Driven Experience</span>
+            <h2 class="section-title">A roadside app built for <span class="outline">modern Atlanta drivers.</span></h2>
+            <p class="section-copy">JIB feels closer to a mobility platform than a traditional towing website: fast service requests, local matching, live location, clear pricing, and simple payment.</p>
+            <div class="feature-list">
+              <div class="feature-row"><i class="bi bi-phone-fill"></i><div><b>Mobile-first conversion</b><span>Every page points drivers toward app download and service request.</span></div></div>
+              <div class="feature-row"><i class="bi bi-broadcast"></i><div><b>Live tracking visualization</b><span>Customers know who is coming and when they will arrive.</span></div></div>
+              <div class="feature-row"><i class="bi bi-cash-stack"></i><div><b>Transparent service flow</b><span>No dues. No membership. Pay only when the job is complete.</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="provider-section" id="providers">
+        <div class="container provider-box">
+          <div>
+            <span class="eyebrow" style="color:#fff">Provider Recruitment</span>
+            <h2 class="section-title">Are you a roadside service provider?</h2>
+            <p class="section-copy">Join JIB’s local Atlanta network and help us keep the 45-minute service promise for commuters, families, fleets, rideshare drivers, and delivery drivers.</p>
+            <div class="provider-points">
+              <div class="provider-point"><i class="bi bi-cash-coin"></i> More local jobs</div>
+              <div class="provider-point"><i class="bi bi-phone-vibrate"></i> App-based dispatch</div>
+              <div class="provider-point"><i class="bi bi-geo-alt"></i> Atlanta service zones</div>
+              <div class="provider-point"><i class="bi bi-shield-check"></i> Quality provider network</div>
+            </div>
+          </div>
+          <div class="provider-card">
+            <h3>Apply to become a JIB provider</h3>
+            <p style="color:var(--muted);line-height:1.6">Tow operators, roadside technicians, mobile mechanics, and independent contractors can apply online.</p>
+            <ul>
+              <li><i class="bi bi-check-circle-fill"></i> Clear application process</li>
+              <li><i class="bi bi-check-circle-fill"></i> Provider requirements listed</li>
+              <li><i class="bi bi-check-circle-fill"></i> Designed to increase approved providers</li>
+            </ul>
+            <a class="btn btn-secondary" href="#provider-become" style="width:100%">Become a Provider</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section testimonials">
+        <div class="container">
+          <span class="eyebrow">Social Proof</span>
+          <h2 class="section-title">Built around safety, speed, and <span class="outline">driver confidence.</span></h2>
+          <div class="testimonial-grid">
+            <article class="quote-card">
+              <div class="stars">★★★★★</div>
+              <p>“I could see the provider moving toward me in the app. That made waiting on the shoulder feel much safer.”</p>
+              <div class="quote-person"><div class="avatar">A</div><div><b>Atlanta commuter</b><span>Battery jump start</span></div></div>
+            </article>
+            <article class="quote-card">
+              <div class="stars">★★★★★</div>
+              <p>“No membership was the reason I tried it. The service request took less than a minute.”</p>
+              <div class="quote-person"><div class="avatar">R</div><div><b>Rideshare driver</b><span>Flat tire help</span></div></div>
+            </article>
+            <article class="quote-card">
+              <div class="stars">★★★★★</div>
+              <p>“The price was clear before the job finished, and I paid once the vehicle was handled.”</p>
+              <div class="quote-person"><div class="avatar">F</div><div><b>Fleet driver</b><span>Towing service</span></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="faq">
+        <div class="container faq-grid">
+          <div>
+            <span class="eyebrow" style="color:#fff">Frequently Asked Questions</span>
+            <h2 class="section-title">Answers before you download.</h2>
+            <div class="faq-list" id="faqList"></div>
+          </div>
+          <div class="faq-image">
+            <img src="https://images.unsplash.com/photo-1520050206274-a1ae44613e6d?auto=format&fit=crop&w=1000&q=80" alt="Driver dashboard at night">
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact">
+        <div class="container">
+          <div class="contact-card">
+            <div class="contact-info">
+              <div>
+                <span class="eyebrow" style="color:#fff">Get In Touch</span>
+                <h2>Need help or want to partner?</h2>
+                <p>Contact JIB Roadside Assistance for app support, service questions, provider recruitment, and Atlanta coverage inquiries.</p>
+                <div class="contact-methods">
+                  <div class="contact-method"><i class="bi bi-geo-alt-fill"></i> Atlanta, Georgia</div>
+                  <div class="contact-method"><i class="bi bi-envelope-fill"></i> support@jibroadsideassistance.com</div>
+                  <div class="contact-method"><i class="bi bi-phone-fill"></i> Download app for service</div>
+                </div>
+              </div>
+              <button class="btn btn-white download-trigger" type="button">Download JIB App</button>
+            </div>
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" placeholder="Your name" required>
+                <span class="error-msg">Please enter your name.</span>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required>
+                <span class="error-msg">Please enter a valid email.</span>
+              </div>
+              <div class="field">
+                <label for="audience">I am a</label>
+                <select id="audience" name="audience" required>
+                  <option value="">Select one</option>
+                  <option>Customer</option>
+                  <option>Provider applicant</option>
+                  <option>Fleet partner</option>
+                  <option>General inquiry</option>
+                </select>
+                <span class="error-msg">Please select an option.</span>
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" placeholder="(404) 555-0123">
+                <span class="error-msg">Please enter a phone number.</span>
+              </div>
+              <div class="field full">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="How can we help?" required></textarea>
+                <span class="error-msg">Please enter a message.</span>
+              </div>
+              <div class="form-status" id="contactStatus"></div>
+              <div class="field full">
+                <button class="btn btn-secondary" type="submit">Send Message <i class="bi bi-send-fill"></i></button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="landing-view" id="landingView" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="follow">
+        <p>Follow us:</p>
+        <div class="socials">
+          <a class="fb" href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a class="ig" href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a class="yt" href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-main">
+        <div class="footer-logo">
+          <img src="https://i.postimg.cc/CxyJ1JVk/JIB-LOGO-removebg-preview.png" alt="JIB Roadside Assistance logo">
+        </div>
+        <div class="footer-col">
+          <h3>JIB</h3>
+          <a href="#home">Company Profile</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h3>Technician</h3>
+          <a href="#provider-become">Why JIB?</a>
+          <a href="#provider-benefits">Benefits</a>
+          <a href="#provider-requirements">Application Requirements</a>
+          <a href="#provider-how">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h3>Customer</h3>
+          <a href="#services">Services</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col footer-app">
+          <button class="btn btn-outline download-trigger" type="button">Download JIB App</button>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Privacy Policy | Glossary</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© <span id="year"></span> JIB Roadside Assistance. All rights reserved. Developed by Zannatul.</div>
+    </div>
+  </footer>
+
+  <button class="sticky-mobile-cta download-trigger" type="button">
+    <i class="bi bi-download"></i> Download JIB App
+  </button>
+
+  <div class="modal" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="scrim show" style="z-index:-1"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">Get the JIB App</h2>
+          <p>Send yourself the download link and request roadside help faster.</p>
+        </div>
+        <button class="modal-close" id="closeModal" aria-label="Close download modal"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="modal-body">
+        <div id="modalFormWrap">
+          <div class="platforms" role="group" aria-label="Choose mobile platform">
+            <button class="platform active" type="button" data-platform-choice="ios"><i class="bi bi-apple"></i> iPhone</button>
+            <button class="platform" type="button" data-platform-choice="android"><i class="bi bi-google-play"></i> Android</button>
+          </div>
+          <form class="modal-form" id="downloadForm" novalidate>
+            <div class="field">
+              <label for="downloadPhone">Mobile number</label>
+              <input id="downloadPhone" type="tel" placeholder="(404) 555-0123" required>
+              <span class="error-msg">Enter a valid mobile number.</span>
+            </div>
+            <div class="field">
+              <label for="downloadEmail">Email backup</label>
+              <input id="downloadEmail" type="email" placeholder="you@example.com" required>
+              <span class="error-msg">Enter a valid email address.</span>
+            </div>
+            <button class="btn btn-primary" type="submit">Text Me the App <i class="bi bi-arrow-right"></i></button>
+          </form>
+        </div>
+        <div class="success-screen" id="successScreen">
+          <i class="bi bi-check-circle-fill"></i>
+          <h3>Download link sent</h3>
+          <p style="color:var(--muted);line-height:1.6">Check your phone for the JIB Roadside Assistance app link. If you are in an emergency, open the app and request service.</p>
+          <button class="btn btn-secondary" id="doneModal" type="button">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const logo = "https://i.postimg.cc/CxyJ1JVk/JIB-LOGO-removebg-preview.png";
+
+    const services = {
+      roadside: {
+        icon:"bi-life-preserver",
+        title:"Roadside Assistance Atlanta",
+        card:"Roadside Assistance",
+        headline:"Roadside Assistance in Atlanta in 45 Minutes",
+        sub:"Download JIB to request fast local help for towing, jump starts, flat tires, lockouts, and fuel delivery without a membership.",
+        image:"https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=80",
+        benefits:["All-in-one emergency help","No membership required","Live provider tracking","Pay after service"],
+        bestFor:"Atlanta commuters, families, rideshare drivers, delivery drivers, and fleet drivers.",
+        cta:"Download App for Roadside Help"
+      },
+      tow: {
+        icon:"bi-truck",
+        title:"Tow Truck Atlanta",
+        card:"Towing",
+        headline:"Tow Truck Help Across Atlanta",
+        sub:"Request a tow from verified local providers, track arrival, and pay only when service is complete.",
+        image:"https://images.unsplash.com/photo-1605152276897-4f618f831968?auto=format&fit=crop&w=1200&q=80",
+        benefits:["Verified tow operators","Transparent pricing","Live ETA updates","Local Atlanta dispatch"],
+        bestFor:"Breakdowns, disabled vehicles, parking-lot issues, and roadside emergencies.",
+        cta:"Get Tow Truck Help"
+      },
+      jumpstart: {
+        icon:"bi-battery-charging",
+        title:"Jump Start Atlanta",
+        card:"Battery Jump Starts",
+        headline:"Dead Battery? Get a Jump Start in Atlanta",
+        sub:"Use the JIB app to request battery jump-start service from a nearby roadside technician.",
+        image:"https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1200&q=80",
+        benefits:["Fast battery help","Safe technician support","No annual plan","Easy in-app request"],
+        bestFor:"Dead batteries at home, work, retail centers, airports, and parking decks.",
+        cta:"Request Jump Start"
+      },
+      tire: {
+        icon:"bi-record-circle",
+        title:"Flat Tire Assistance Atlanta",
+        card:"Flat Tire Assistance",
+        headline:"Flat Tire Assistance for Atlanta Drivers",
+        sub:"Get help with a tire change or roadside tire emergency from JIB’s local provider network.",
+        image:"https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1200&q=80",
+        benefits:["Tire change support","Location-based matching","Safety-first service","Provider rating visibility"],
+        bestFor:"Commuters, families, rideshare drivers, delivery drivers, and fleet vehicles.",
+        cta:"Get Tire Help"
+      },
+      lockout: {
+        icon:"bi-unlock",
+        title:"Lockout Service Atlanta",
+        card:"Lockout Service",
+        headline:"Locked Out? Get Vehicle Lockout Help",
+        sub:"Request lockout assistance through the JIB app and track a verified provider to your location.",
+        image:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80",
+        benefits:["Quick lockout support","No membership dues","Track provider live","Simple app request"],
+        bestFor:"Locked keys, parking-lot emergencies, commuters, families, and delivery drivers.",
+        cta:"Request Lockout Help"
+      },
+      fuel: {
+        icon:"bi-fuel-pump",
+        title:"Fuel Delivery Atlanta",
+        card:"Fuel Delivery",
+        headline:"Out of Gas? Request Fuel Delivery in Atlanta",
+        sub:"JIB connects you with local roadside providers who can help you get enough fuel to get moving again.",
+        image:"https://www.world-kinect.com/sites/default/files/styles/hero_xs_focal_point/public/d7/images/sites/default/files/paragraphs/image/DSC-4845.JPG.jpg?itok=ps9RwSzi?auto=format&fit=crop&w=1200&q=80",
+        benefits:["On-demand fuel help","Local provider network","Live tracking","Clear service flow"],
+        bestFor:"Drivers stuck on commutes, deliveries, rideshare routes, and city errands.",
+        cta:"Request Fuel Delivery"
+      }
+    };
+
+    const providerPages = {
+      become: {
+        title:"Become a JIB Roadside Provider",
+        headline:"Earn More Local Roadside Jobs in Atlanta",
+        sub:"Apply to join JIB’s provider network and support fast, safe, technology-driven roadside assistance.",
+        image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkZes9_i-fskvoji-L-w2GFbi7p_i8IK2yAg&s?auto=format&fit=crop&w=1200&q=80",
+        benefits:["App-based customer requests","Local Atlanta demand","Clear application process","Grow service coverage"],
+        cta:"Apply Now"
+      },
+      benefits: {
+        title:"Provider Benefits",
+        headline:"A Better Way to Receive Roadside Requests",
+        sub:"JIB is built to help qualified tow operators, mobile mechanics, and roadside technicians access local service opportunities.",
+        image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3NpQXabRX9azY8BytoqqO-Sr0KwwyEnOKkQ&s?auto=format&fit=crop&w=1200&q=80",
+        benefits:["More qualified leads","Technology-driven dispatch","Customer location visibility","Provider-focused growth"],
+        cta:"Start Provider Application"
+      },
+      how: {
+        title:"Provider How It Works",
+        headline:"Apply, Get Approved, Start Serving Drivers",
+        sub:"JIB’s onboarding flow helps qualified providers join the network and support Atlanta’s 45-minute service promise.",
+        image:"https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80",
+        benefits:["Submit application","Verify requirements","Activate provider profile","Receive service requests"],
+        cta:"Apply to Join JIB"
+      },
+      requirements: {
+        title:"Provider Requirements",
+        headline:"Qualified Providers Keep JIB Fast and Safe",
+        sub:"JIB seeks reliable operators, roadside technicians, independent contractors, and mobile mechanics with professional equipment and service standards.",
+        image:"https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
+        benefits:["Valid licensing where required","Reliable equipment","Professional communication","Safety-first service"],
+        cta:"Review & Apply"
+      }
+    };
+
+    const serviceCards = document.getElementById("serviceCards");
+    Object.entries(services).forEach(([key, svc]) => {
+      const card = document.createElement("button");
+      card.className = "service-card";
+      card.type = "button";
+      card.innerHTML = `
+        <div class="service-icon"><i class="bi ${svc.icon}"></i></div>
+        <h3>${svc.card}</h3>
+        <p>${svc.sub.split(".")[0]}.</p>
+        <span class="learn-link">View landing page <i class="bi bi-arrow-right"></i></span>
+      `;
+      card.addEventListener("click", () => location.hash = "service-" + key);
+      serviceCards.appendChild(card);
+    });
+
+    const faqData = [
+      ["How long does the customer sign up process take?", "Most drivers can create an account and request service in just a few minutes through the mobile app."],
+      ["Do I have a choice on roadside technicians?", "The app matches you with available verified local providers and shows provider details, ETA, and service status."],
+      ["What is a Mechanic Advisor?", "A Mechanic Advisor is a roadside professional in the JIB network who assists with requested services and customer support."],
+      ["Do I need to sign up as a member and pay dues?", "No. JIB is on-demand roadside assistance. No annual membership is required."],
+      ["Are services a single fee with no price escalations?", "JIB is designed around transparent pricing and payment after service completion."],
+      ["How can I cancel a service request?", "Open your active request in the app and follow the cancellation steps shown before service begins."]
+    ];
+
+    const faqList = document.getElementById("faqList");
+    faqData.forEach((item, index) => {
+      const wrap = document.createElement("div");
+      wrap.className = "faq-item" + (index === 0 ? " active" : "");
+      wrap.innerHTML = `
+        <button class="faq-question" type="button">
+          <span>${item[0]}</span><i class="bi bi-caret-right-fill"></i>
+        </button>
+        <div class="faq-answer">${item[1]}</div>
+      `;
+      wrap.querySelector(".faq-question").addEventListener("click", () => {
+        document.querySelectorAll(".faq-item").forEach(el => {
+          if(el !== wrap) el.classList.remove("active");
+        });
+        wrap.classList.toggle("active");
+      });
+      faqList.appendChild(wrap);
+    });
+
+    const homeView = document.getElementById("homeView");
+    const landingView = document.getElementById("landingView");
+
+    function renderServiceLanding(key){
+      const s = services[key] || services.roadside;
+      document.title = `${s.title} | JIB Roadside Assistance`;
+      homeView.style.display = "none";
+      landingView.classList.add("active");
+      landingView.innerHTML = `
+        <div class="landing-hero">
+          <div class="container landing-hero-grid">
+            <div>
+              <a href="#home" class="eyebrow"><i class="bi bi-arrow-left"></i> Back to homepage</a>
+              <h1>${s.headline}</h1>
+              <p>${s.sub}</p>
+              <div class="hero-actions">
+                <button class="store-btn download-trigger" type="button" data-platform="ios"><i class="bi bi-apple"></i><span><small>Download on the</small><strong>App Store</strong></span></button>
+                <button class="store-btn download-trigger" type="button" data-platform="android"><i class="bi bi-google-play"></i><span><small>Get it on</small><strong>Google Play</strong></span></button>
+              </div>
+              <div class="hero-proof">
+                <span class="proof-pill"><i class="bi bi-clock-fill"></i> 45-minute promise</span>
+                <span class="proof-pill"><i class="bi bi-person-x-fill"></i> No membership</span>
+                <span class="proof-pill"><i class="bi bi-geo-alt-fill"></i> Atlanta-focused</span>
+              </div>
+            </div>
+            <div class="landing-image">
+              <img src="${s.image}" alt="${s.title}">
+              <div class="floating-eta">
+                <div><strong>Provider ETA</strong><span style="color:var(--muted);font-weight:700">Live tracking active</span></div>
+                <span class="eta-badge">12 min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="container">
+            <span class="eyebrow">${s.title}</span>
+            <h2 class="section-title">Local benefits for <span class="outline">Atlanta drivers.</span></h2>
+            <div class="landing-benefits">
+              ${s.benefits.map((b,i)=>`<div class="mini-benefit"><i class="bi ${["bi-lightning-charge-fill","bi-shield-check","bi-broadcast-pin","bi-credit-card-fill"][i] || "bi-check-circle-fill"}"></i><b>${b}</b><span>Designed for a faster, clearer roadside experience.</span></div>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="section" style="background:#fbfff7">
+          <div class="container split">
+            <div>
+              <span class="eyebrow">How JIB Works</span>
+              <h2 class="section-title">One simple service flow.</h2>
+              <div class="feature-list">
+                <div class="feature-row"><i class="bi bi-phone-fill"></i><div><b>1. Request in the app</b><span>Select ${s.card.toLowerCase()} and share your location.</span></div></div>
+                <div class="feature-row"><i class="bi bi-person-check-fill"></i><div><b>2. Get matched</b><span>A verified local provider is assigned.</span></div></div>
+                <div class="feature-row"><i class="bi bi-geo-alt-fill"></i><div><b>3. Track arrival</b><span>Watch provider ETA and progress live.</span></div></div>
+                <div class="feature-row"><i class="bi bi-car-front-fill"></i><div><b>4. Get moving</b><span>Pay after service and rate your experience.</span></div></div>
+              </div>
+            </div>
+            <div class="coverage-box">
+              <h3 style="font-size:1.6rem;margin:0 0 10px">Atlanta service area coverage</h3>
+              <p style="color:var(--muted);line-height:1.65;margin:0">${s.bestFor}</p>
+              <div class="coverage-chips">
+                <span class="chip">Downtown</span><span class="chip">Midtown</span><span class="chip">Buckhead</span><span class="chip">West End</span><span class="chip">Decatur</span><span class="chip">Sandy Springs</span><span class="chip">Airport Area</span><span class="chip">Metro Atlanta</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="container landing-cta">
+            <div>
+              <h2>${s.cta}</h2>
+              <p>Download the JIB app to request service, track your provider, and pay when the job is complete.</p>
+            </div>
+            <button class="btn btn-white download-trigger" type="button">Download App</button>
+          </div>
+        </div>
+      `;
+      bindDownloadTriggers();
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    function renderProviderLanding(key){
+      const p = providerPages[key] || providerPages.become;
+      document.title = `${p.title} | JIB Roadside Assistance`;
+      homeView.style.display = "none";
+      landingView.classList.add("active");
+      landingView.innerHTML = `
+        <div class="landing-hero">
+          <div class="container landing-hero-grid">
+            <div>
+              <a href="#home" class="eyebrow"><i class="bi bi-arrow-left"></i> Back to homepage</a>
+              <h1>${p.headline}</h1>
+              <p>${p.sub}</p>
+              <div class="hero-actions">
+                <a href="#providerApplyForm" class="btn btn-secondary">${p.cta}</a>
+                <a href="#provider-requirements" class="btn btn-outline">View Requirements</a>
+              </div>
+            </div>
+            <div class="landing-image">
+              <img src="${p.image}" alt="${p.title}">
+              <div class="floating-eta">
+                <div><strong>Provider Network</strong><span style="color:var(--muted);font-weight:700">Atlanta coverage growth</span></div>
+                <span class="eta-badge">Apply</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="container">
+            <span class="eyebrow">${p.title}</span>
+            <h2 class="section-title">Provider opportunity with <span class="outline">JIB.</span></h2>
+            <div class="landing-benefits">
+              ${p.benefits.map((b,i)=>`<div class="mini-benefit"><i class="bi ${["bi-cash-coin","bi-phone-vibrate","bi-geo-alt-fill","bi-shield-check"][i] || "bi-check-circle-fill"}"></i><b>${b}</b><span>Built for a reliable service network and customer trust.</span></div>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="section" style="background:#fbfff7">
+          <div class="container split">
+            <div>
+              <span class="eyebrow">Application Process</span>
+              <h2 class="section-title">Simple path to join.</h2>
+              <div class="feature-list">
+                <div class="feature-row"><i class="bi bi-file-earmark-text-fill"></i><div><b>1. Submit application</b><span>Tell JIB about your services, equipment, and coverage area.</span></div></div>
+                <div class="feature-row"><i class="bi bi-patch-check-fill"></i><div><b>2. Verification</b><span>JIB reviews requirements, documentation, and service fit.</span></div></div>
+                <div class="feature-row"><i class="bi bi-phone-fill"></i><div><b>3. Activate profile</b><span>Approved providers prepare for app-based customer requests.</span></div></div>
+              </div>
+            </div>
+            <form class="contact-form" id="providerApplyForm" style="background:#fff;border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow-soft)" novalidate>
+              <div class="field full"><h3 style="font-size:1.6rem;margin:0">Provider Interest Form</h3></div>
+              <div class="field"><label>Name</label><input type="text" required placeholder="Your name"><span class="error-msg">Required.</span></div>
+              <div class="field"><label>Email</label><input type="email" required placeholder="you@example.com"><span class="error-msg">Valid email required.</span></div>
+              <div class="field"><label>Service type</label><select required><option value="">Select</option><option>Tow operator</option><option>Roadside technician</option><option>Mobile mechanic</option><option>Independent contractor</option></select><span class="error-msg">Select service type.</span></div>
+              <div class="field"><label>Coverage area</label><input type="text" required placeholder="Metro Atlanta"><span class="error-msg">Required.</span></div>
+              <div class="form-status"></div>
+              <div class="field full"><button class="btn btn-secondary" type="submit">Submit Application Interest</button></div>
+            </form>
+          </div>
+        </div>
+      `;
+      attachProviderForm();
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    function showHome(scrollTarget){
+      document.title = "JIB Roadside Assistance | Atlanta 45-Minute Roadside App";
+      landingView.classList.remove("active");
+      landingView.innerHTML = "";
+      homeView.style.display = "";
+      setTimeout(() => {
+        if(scrollTarget && scrollTarget !== "home"){
+          const el = document.getElementById(scrollTarget);
+          if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+        } else {
+          window.scrollTo({top:0, behavior:"smooth"});
+        }
+      }, 30);
+    }
+
+    function route(){
+      const hash = location.hash.replace("#","");
+      closeMobileMenu();
+      if(hash.startsWith("service-")){
+        renderServiceLanding(hash.replace("service-",""));
+      } else if(hash.startsWith("provider-")){
+        renderProviderLanding(hash.replace("provider-",""));
+      } else if(["services","how-it-works","contact","faq","providers"].includes(hash)){
+        showHome(hash);
+      } else {
+        showHome("home");
+      }
+      document.querySelectorAll(".nav-link").forEach(a => a.classList.remove("active"));
+      if(hash.includes("service")) document.querySelectorAll(".nav-link").forEach(a => { if(a.textContent.includes("Services")) a.classList.add("active") });
+      if(hash.includes("provider")) document.querySelectorAll(".nav-link").forEach(a => { if(a.textContent.includes("Providers")) a.classList.add("active") });
+    }
+
+    window.addEventListener("hashchange", route);
+    window.addEventListener("load", route);
+
+    const mobilePanel = document.getElementById("mobilePanel");
+    const scrim = document.getElementById("scrim");
+    const openMobile = document.getElementById("openMobile");
+    const closeMobile = document.getElementById("closeMobile");
+
+    function openMobileMenu(){
+      mobilePanel.classList.add("open");
+      scrim.classList.add("show");
+      document.body.classList.add("no-scroll");
+    }
+    function closeMobileMenu(){
+      mobilePanel.classList.remove("open");
+      scrim.classList.remove("show");
+      document.body.classList.remove("no-scroll");
+    }
+    openMobile.addEventListener("click", openMobileMenu);
+    closeMobile.addEventListener("click", closeMobileMenu);
+    scrim.addEventListener("click", closeMobileMenu);
+    document.querySelectorAll(".mobile-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sub = btn.nextElementSibling;
+        sub.classList.toggle("open");
+        btn.querySelector("i").classList.toggle("bi-chevron-up");
+      });
+    });
+
+    const modal = document.getElementById("downloadModal");
+    const closeModal = document.getElementById("closeModal");
+    const doneModal = document.getElementById("doneModal");
+    const modalFormWrap = document.getElementById("modalFormWrap");
+    const successScreen = document.getElementById("successScreen");
+
+    function openDownloadModal(platform){
+      modal.classList.add("open");
+      document.body.classList.add("no-scroll");
+      modalFormWrap.style.display = "";
+      successScreen.style.display = "none";
+      if(platform){
+        document.querySelectorAll(".platform").forEach(p => p.classList.toggle("active", p.dataset.platformChoice === platform));
+      }
+      setTimeout(() => document.getElementById("downloadPhone").focus(), 80);
+    }
+    function closeDownloadModal(){
+      modal.classList.remove("open");
+      document.body.classList.remove("no-scroll");
+    }
+    function bindDownloadTriggers(){
+      document.querySelectorAll(".download-trigger").forEach(btn => {
+        btn.onclick = () => openDownloadModal(btn.dataset.platform || null);
+      });
+    }
+    bindDownloadTriggers();
+    closeModal.addEventListener("click", closeDownloadModal);
+    doneModal.addEventListener("click", closeDownloadModal);
+    modal.addEventListener("click", e => { if(e.target === modal) closeDownloadModal(); });
+    document.addEventListener("keydown", e => {
+      if(e.key === "Escape"){
+        closeDownloadModal();
+        closeMobileMenu();
+      }
+    });
+    document.querySelectorAll(".platform").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".platform").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    function validateField(field){
+      const input = field.querySelector("input, textarea, select");
+      if(!input) return true;
+      let valid = true;
+      if(input.hasAttribute("required") && !input.value.trim()) valid = false;
+      if(input.type === "email" && input.value.trim() && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(input.value.trim())) valid = false;
+      if(input.type === "tel" && input.hasAttribute("required") && input.value.replace(/\D/g,"").length < 10) valid = false;
+      field.classList.toggle("error", !valid);
+      return valid;
+    }
+
+    document.getElementById("downloadForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const fields = [...e.currentTarget.querySelectorAll(".field")];
+      const valid = fields.every(validateField);
+      if(valid){
+        modalFormWrap.style.display = "none";
+        successScreen.style.display = "block";
+        e.currentTarget.reset();
+      }
+    });
+
+    document.querySelectorAll("#downloadForm input").forEach(input => {
+      input.addEventListener("input", () => validateField(input.closest(".field")));
+    });
+
+    const contactForm = document.getElementById("contactForm");
+    contactForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const fields = [...contactForm.querySelectorAll(".field")].filter(f => f.querySelector("input,textarea,select"));
+      const ok = fields.every(validateField);
+      const status = document.getElementById("contactStatus");
+      if(ok){
+        status.className = "form-status success";
+        status.textContent = "Thanks — your message has been received. A JIB team member will follow up soon.";
+        contactForm.reset();
+        fields.forEach(f => f.classList.remove("error"));
+      } else {
+        status.className = "form-status error";
+        status.textContent = "Please fix the highlighted fields and try again.";
+      }
+    });
+
+    contactForm.querySelectorAll("input,textarea,select").forEach(input => {
+      input.addEventListener("input", () => validateField(input.closest(".field")));
+      input.addEventListener("change", () => validateField(input.closest(".field")));
+    });
+
+    function attachProviderForm(){
+      const form = document.getElementById("providerApplyForm");
+      if(!form) return;
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        const fields = [...form.querySelectorAll(".field")].filter(f => f.querySelector("input,select,textarea"));
+        const ok = fields.every(validateField);
+        const status = form.querySelector(".form-status");
+        if(ok){
+          status.className = "form-status success";
+          status.textContent = "Application interest submitted. JIB will review your provider information.";
+          form.reset();
+          fields.forEach(f => f.classList.remove("error"));
+        } else {
+          status.className = "form-status error";
+          status.textContent = "Please complete the highlighted fields.";
+        }
+      });
+      form.querySelectorAll("input,select,textarea").forEach(input => {
+        input.addEventListener("input", () => validateField(input.closest(".field")));
+        input.addEventListener("change", () => validateField(input.closest(".field")));
+      });
+    }
+
+    document.querySelectorAll(".nav-item > button").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const parent = btn.parentElement;
+        document.querySelectorAll(".nav-item").forEach(item => {
+          if(item !== parent) item.classList.remove("open");
+        });
+        parent.classList.toggle("open");
+      });
+    });
+    document.addEventListener("click", () => document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("open")));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
